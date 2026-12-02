@@ -1,0 +1,3 @@
+service: payment-service
+environment: demo
+logging: enabled

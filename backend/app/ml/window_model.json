@@ -1,0 +1,32 @@
+{
+  "version": "window-20261117125413",
+  "algorithm": "IsolationForest",
+  "library": "scikit-learn",
+  "seed": 20261117,
+  "features": [
+    "hour_sin",
+    "hour_cos",
+    "workday",
+    "object_kind",
+    "batch_log",
+    "previous_changes_log",
+    "deleted",
+    "after_gap",
+    "kind_mismatch",
+    "lag_log",
+    "repeat_log",
+    "coverage",
+    "cross_log",
+    "window_offset_log"
+  ],
+  "parameters": {
+    "n_estimators": 300,
+    "max_samples": 4096,
+    "max_features": 0.75
+  },
+  "threshold": 0.5479818526195338,
+  "score_low": 0.39398653005749656,
+  "score_high": 0.6462444334695568,
+  "trained_at": "2026-11-17T12:54:13.103258+00:00",
+  "scope": "change_window"
+}

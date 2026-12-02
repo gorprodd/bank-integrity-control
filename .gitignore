@@ -1,0 +1,44 @@
+# Local Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and databases
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.integrity_state/
+
+# Frontend dependencies and build output
+node_modules
+frontend/dist/
+
+# Generated demonstration files and experiment exports
+test_environment/bank_demo/
+test_environment/modern_demo/
+test_environment/practice_demo/
+output/*
+!output/ml/
+output/ml/*
+!output/ml/20261112/
+output/ml/20261112/*
+!output/ml/20261112/metrics.json
+!output/ml/20261117-window/
+output/ml/20261117-window/*
+!output/ml/20261117-window/metrics.json
+
+# Local editor and OS metadata
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.zip

@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: integrity
+      POSTGRES_USER: integrity
+      POSTGRES_PASSWORD: integrity
+    volumes: [integrity_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U integrity"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://integrity:integrity@db:5432/integrity
+      AGENT_API_KEY: ${AGENT_API_KEY:-demo-agent-key}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-local-admin-2026}
+      OPERATOR_USER: ${OPERATOR_USER:-operator}
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:-local-operator-2026}
+      MONITOR_DEMO_RECEIVER_ENABLED: "true"
+      MONITOR_RECEIVER_URL: http://backend:8000/api/demo-receiver
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./test_environment:/controlled:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  agent:
+    build: ./agent
+    environment:
+      AGENT_API_KEY: ${AGENT_API_KEY:-demo-agent-key}
+    volumes:
+      - ./test_environment:/controlled:ro
+      - agent_state:/state
+    depends_on:
+      backend:
+        condition: service_healthy
+  frontend:
+    image: node:22-alpine
+    working_dir: /frontend
+    command: sh -c "npm install && npm run build && cp -r dist/. /site"
+    volumes:
+      - ./frontend:/frontend
+      - frontend_site:/site
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["127.0.0.1:8080:80"]
+    volumes:
+      - frontend_site:/usr/share/nginx/html:ro
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [backend, frontend]
+volumes:
+  integrity_db:
+  frontend_site:
+  agent_state:

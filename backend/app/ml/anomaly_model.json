@@ -1,0 +1,27 @@
+{
+  "version": "iforest-20261112113238",
+  "algorithm": "IsolationForest",
+  "library": "scikit-learn",
+  "seed": 20261112,
+  "features": [
+    "hour_sin",
+    "hour_cos",
+    "workday",
+    "in_window",
+    "object_kind",
+    "batch_log",
+    "previous_changes_log",
+    "deleted",
+    "after_gap"
+  ],
+  "parameters": {
+    "n_estimators": 200,
+    "max_samples": 1024,
+    "max_features": 0.75,
+    "contamination": "auto"
+  },
+  "threshold": 0.5942139542923657,
+  "score_low": 0.3955460862224268,
+  "score_high": 0.7424807984001642,
+  "trained_at": "2026-11-12T11:32:38.202894+00:00"
+}

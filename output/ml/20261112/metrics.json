@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "version": "iforest-20261112113238",
+    "algorithm": "IsolationForest",
+    "library": "scikit-learn",
+    "seed": 20261112,
+    "features": [
+      "hour_sin",
+      "hour_cos",
+      "workday",
+      "in_window",
+      "object_kind",
+      "batch_log",
+      "previous_changes_log",
+      "deleted",
+      "after_gap"
+    ],
+    "parameters": {
+      "n_estimators": 200,
+      "max_samples": 1024,
+      "max_features": 0.75,
+      "contamination": "auto"
+    },
+    "threshold": 0.5942139542923657,
+    "score_low": 0.3955460862224268,
+    "score_high": 0.7424807984001642,
+    "trained_at": "2026-11-12T11:32:38.202894+00:00"
+  },
+  "sizes": {
+    "train": 6000,
+    "validation": 1650,
+    "test": 3300,
+    "test_anomalies": 300
+  },
+  "search": [
+    {
+      "max_samples": 128,
+      "max_features": 0.5,
+      "threshold": 0.617557987975488,
+      "fit_seconds": 0.5167315209982917,
+      "f1": 0.7838827838827839
+    },
+    {
+      "max_samples": 128,
+      "max_features": 0.75,
+      "threshold": 0.6145807983851811,
+      "fit_seconds": 0.43968489099643193,
+      "f1": 0.7826086956521738
+    },
+    {
+      "max_samples": 128,
+      "max_features": 1.0,
+      "threshold": 0.6088850353531153,
+      "fit_seconds": 0.5013275330129545,
+      "f1": 0.7716049382716049
+    },
+    {
+      "max_samples": 256,
+      "max_features": 0.5,
+      "threshold": 0.5858606157292849,
+      "fit_seconds": 0.5198003400000744,
+      "f1": 0.78698224852071
+    },
+    {
+      "max_samples": 256,
+      "max_features": 0.75,
+      "threshold": 0.6094037510003508,
+      "fit_seconds": 0.4529170449823141,
+      "f1": 0.7854785478547854
+    },
+    {
+      "max_samples": 256,
+      "max_features": 1.0,
+      "threshold": 0.617896069313484,
+      "fit_seconds": 0.43038469398743473,
+      "f1": 0.7894736842105264
+    },
+    {
+      "max_samples": 512,
+      "max_features": 0.5,
+      "threshold": 0.5796586481024275,
+      "fit_seconds": 0.5332794270070735,
+      "f1": 0.8
+    },
+    {
+      "max_samples": 512,
+      "max_features": 0.75,
+      "threshold": 0.6011333513704626,
+      "fit_seconds": 0.5234535089985002,
+      "f1": 0.7923322683706071
+    },
+    {
+      "max_samples": 512,
+      "max_features": 1.0,
+      "threshold": 0.6076766532027708,
+      "fit_seconds": 0.4374180989980232,
+      "f1": 0.7964071856287426
+    },
+    {
+      "max_samples": 1024,
+      "max_features": 0.5,
+      "threshold": 0.5794854592084671,
+      "fit_seconds": 0.5917389029928017,
+      "f1": 0.8111455108359134
+    },
+    {
+      "max_samples": 1024,
+      "max_features": 0.75,
+      "threshold": 0.5942139542923657,
+      "fit_seconds": 0.5556102219852619,
+      "f1": 0.8170731707317072
+    },
+    {
+      "max_samples": 1024,
+      "max_features": 1.0,
+      "threshold": 0.6157251006319857,
+      "fit_seconds": 0.5645375220046844,
+      "f1": 0.8167202572347267
+    }
+  ],
+  "fit_seconds": 0.5556102219852619,
+  "score_seconds_test": 0.10300478001590818,
+  "score_ms_per_event": 0.03121356970179036,
+  "validation": {
+    "TP": 134,
+    "FP": 44,
+    "FN": 16,
+    "TN": 1456,
+    "precision": 0.7528089887640449,
+    "recall": 0.8933333333333333,
+    "f1": 0.8170731707317072
+  },
+  "test": {
+    "TP": 253,
+    "FP": 85,
+    "FN": 47,
+    "TN": 2915,
+    "precision": 0.7485207100591716,
+    "recall": 0.8433333333333334,
+    "f1": 0.7931034482758621
+  },
+  "rule_without_window": {
+    "TP": 258,
+    "FP": 191,
+    "FN": 42,
+    "TN": 2809,
+    "precision": 0.5746102449888641,
+    "recall": 0.86,
+    "f1": 0.6889185580774366
+  },
+  "by_scenario": {
+    "tuning": {
+      "label": 0,
+      "total": 996,
+      "flagged": 5
+    },
+    "release": {
+      "label": 0,
+      "total": 1409,
+      "flagged": 14
+    },
+    "urgent": {
+      "label": 0,
+      "total": 361,
+      "flagged": 49
+    },
+    "housekeeping": {
+      "label": 0,
+      "total": 234,
+      "flagged": 17
+    },
+    "insider": {
+      "label": 1,
+      "total": 50,
+      "flagged": 13
+    },
+    "during_gap": {
+      "label": 1,
+      "total": 46,
+      "flagged": 45
+    },
+    "mass_change": {
+      "label": 1,
+      "total": 53,
+      "flagged": 49
+    },
+    "binary_swap": {
+      "label": 1,
+      "total": 50,
+      "flagged": 50
+    },
+    "night_config": {
+      "label": 1,
+      "total": 56,
+      "flagged": 53
+    },
+    "removal": {
+      "label": 1,
+      "total": 45,
+      "flagged": 43
+    }
+  }
+}

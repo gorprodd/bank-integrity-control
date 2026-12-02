@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "version": "window-20261117125413",
+    "algorithm": "IsolationForest",
+    "library": "scikit-learn",
+    "seed": 20261117,
+    "features": [
+      "hour_sin",
+      "hour_cos",
+      "workday",
+      "object_kind",
+      "batch_log",
+      "previous_changes_log",
+      "deleted",
+      "after_gap",
+      "kind_mismatch",
+      "lag_log",
+      "repeat_log",
+      "coverage",
+      "cross_log",
+      "window_offset_log"
+    ],
+    "parameters": {
+      "n_estimators": 300,
+      "max_samples": 4096,
+      "max_features": 0.75
+    },
+    "threshold": 0.5479818526195338,
+    "score_low": 0.39398653005749656,
+    "score_high": 0.6462444334695568,
+    "trained_at": "2026-11-17T12:54:13.103258+00:00",
+    "scope": "change_window"
+  },
+  "sizes": {
+    "train": 6000,
+    "validation": 1647,
+    "test": 3301,
+    "test_anomalies": 301
+  },
+  "search": [
+    {
+      "max_samples": 1024,
+      "max_features": 0.5,
+      "threshold": 0.5463724725239744,
+      "f1": 0.6137931034482758,
+      "fit_seconds": 0.642424405014026
+    },
+    {
+      "max_samples": 1024,
+      "max_features": 0.75,
+      "threshold": 0.5537988484633328,
+      "f1": 0.6382978723404255,
+      "fit_seconds": 0.6991370269970503
+    },
+    {
+      "max_samples": 1024,
+      "max_features": 1.0,
+      "threshold": 0.5649199112500727,
+      "f1": 0.6281588447653429,
+      "fit_seconds": 0.6544848199991975
+    },
+    {
+      "max_samples": 2048,
+      "max_features": 0.5,
+      "threshold": 0.5327629803172195,
+      "f1": 0.6275659824046922,
+      "fit_seconds": 0.7641596350003965
+    },
+    {
+      "max_samples": 2048,
+      "max_features": 0.75,
+      "threshold": 0.5436061169995476,
+      "f1": 0.6624203821656052,
+      "fit_seconds": 0.8294256330118515
+    },
+    {
+      "max_samples": 2048,
+      "max_features": 1.0,
+      "threshold": 0.5518433409756855,
+      "f1": 0.6710526315789473,
+      "fit_seconds": 0.7565662859997246
+    },
+    {
+      "max_samples": 4096,
+      "max_features": 0.5,
+      "threshold": 0.5442205508650736,
+      "f1": 0.6666666666666666,
+      "fit_seconds": 1.0033751650043996
+    },
+    {
+      "max_samples": 4096,
+      "max_features": 0.75,
+      "threshold": 0.5479818526195338,
+      "f1": 0.6910299003322259,
+      "fit_seconds": 0.9809717439929955
+    },
+    {
+      "max_samples": 4096,
+      "max_features": 1.0,
+      "threshold": 0.5392859336393094,
+      "f1": 0.6627906976744186,
+      "fit_seconds": 0.9105259619973367
+    }
+  ],
+  "validation": {
+    "TP": 104,
+    "FP": 50,
+    "FN": 43,
+    "TN": 1450,
+    "precision": 0.6753246753246753,
+    "recall": 0.7074829931972789,
+    "f1": 0.6910299003322259
+  },
+  "test": {
+    "TP": 186,
+    "FP": 85,
+    "FN": 115,
+    "TN": 2915,
+    "precision": 0.6863468634686347,
+    "recall": 0.6179401993355482,
+    "f1": 0.6503496503496504
+  },
+  "rule_delete_or_gap": {
+    "TP": 92,
+    "FP": 76,
+    "FN": 209,
+    "TN": 2924,
+    "precision": 0.5476190476190477,
+    "recall": 0.30564784053156147,
+    "f1": 0.39232409381663114
+  },
+  "old_model": {
+    "TP": 45,
+    "FP": 93,
+    "FN": 256,
+    "TN": 2907,
+    "precision": 0.32608695652173914,
+    "recall": 0.14950166112956811,
+    "f1": 0.2050113895216401
+  },
+  "by_scenario": {
+    "release": {
+      "label": 0,
+      "total": 1706,
+      "flagged": 43,
+      "flagged_old": 64
+    },
+    "urgent": {
+      "label": 0,
+      "total": 71,
+      "flagged": 11,
+      "flagged_old": 12
+    },
+    "tuning": {
+      "label": 0,
+      "total": 831,
+      "flagged": 9,
+      "flagged_old": 0
+    },
+    "housekeeping": {
+      "label": 0,
+      "total": 392,
+      "flagged": 22,
+      "flagged_old": 17
+    },
+    "binary_in_config_request": {
+      "label": 1,
+      "total": 43,
+      "flagged": 43,
+      "flagged_old": 1
+    },
+    "delete_in_update": {
+      "label": 1,
+      "total": 43,
+      "flagged": 15,
+      "flagged_old": 15
+    },
+    "after_gap_in_window": {
+      "label": 1,
+      "total": 43,
+      "flagged": 26,
+      "flagged_old": 11
+    },
+    "late_single": {
+      "label": 1,
+      "total": 43,
+      "flagged": 42,
+      "flagged_old": 3
+    },
+    "repeat_edit": {
+      "label": 1,
+      "total": 43,
+      "flagged": 41,
+      "flagged_old": 3
+    },
+    "night_work": {
+      "label": 1,
+      "total": 43,
+      "flagged": 9,
+      "flagged_old": 12
+    },
+    "cross_system": {
+      "label": 1,
+      "total": 43,
+      "flagged": 10,
+      "flagged_old": 0
+    }
+  }
+}
